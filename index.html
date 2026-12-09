@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overprint ’27</title>
+<meta name="claude:search" content="A one-page site for a sample art-and-code festival with a live countdown, a two-day schedule, speaker cards, a venue map, ticket passes with capacity meters and an RSVP form. Visitors filter sessions by day and track, pick a pass, reserve a spot and get a ticket-style confirmation. Styled like a risograph-printed festival poster in fluorescent pink, yellow and blue. Also known as an event landing page or conference microsite.">
+<meta name="description" content="Overprint ’27 is a two-day festival of generative art, creative code and live sound. April 16–17, 2027 at The Press Hall, Portland. See the schedule, meet the speakers and RSVP.">
+<meta name="theme-color" content="#ff48b0">
+<meta property="og:title" content="Overprint ’27: generative art, creative code and sound">
+<meta property="og:description" content="Two days at The Press Hall, Portland. April 16–17, 2027.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="20" r="11"/><circle cx="25" cy="20" r="11"/></svg>
+      <span>Overprint ’27</span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#schedule">Schedule</a>
+      <a href="#speakers">Speakers</a>
+      <a href="#venue">Venue</a>
+      <a href="#passes">Passes</a>
+    </nav>
+    <a class="btn btn-ink nav-cta" href="#rsvp">RSVP</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Hero: the poster. #art is drawn by js/main.js (Truchet tiles + halftone, overprinted). -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="art" id="art" aria-hidden="true"></div>
+  <div class="hero-head">
+    <h1 id="hero-title">Overprint ’27</h1>
+    <p class="lede">Two days of generative art, creative code and live sound in an old newspaper printworks, with a riso print room running from doors to close.</p>
+    <dl class="facts">
+      <div><dt>When</dt><dd>April 16–17, 2027</dd></div>
+      <div><dt>Where</dt><dd>The Press Hall, Portland</dd></div>
+      <div><dt>Passes</dt><dd>Free for students, from $89</dd></div>
+    </dl>
+  </div>
+  <div class="hero-act">
+    <p class="cd-label" id="cd-label">Doors open in</p>
+    <div class="cd" id="countdown" role="timer">
+      <div><span class="cd-n" id="cd-d">--</span><span class="cd-u" id="cd-du">days</span></div>
+      <div><span class="cd-n" id="cd-h">--</span><span class="cd-u">hours</span></div>
+      <div><span class="cd-n" id="cd-m">--</span><span class="cd-u">minutes</span></div>
+      <div><span class="cd-n" id="cd-s">--</span><span class="cd-u">seconds</span></div>
+    </div>
+    <p class="cd-live" id="cd-live" hidden></p>
+    <div class="cta-row">
+      <a class="btn btn-ink btn-lg" href="#rsvp">RSVP now</a>
+      <a class="btn btn-line btn-lg" href="#schedule">See the schedule</a>
+    </div>
+    <div class="cap-line">
+      <div class="meter" aria-hidden="true"><i id="cap-bar" style="width:84%"></i></div>
+      <p id="cap-text">84% of passes are claimed. The Studio Pass has sold out.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Schedule -->
+<section class="band sched" id="schedule" aria-labelledby="sched-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="sched-title">Schedule</h2>
+      <p>Two days in one old printworks. All times are Pacific.</p>
+    </div>
+
+    <div class="sched-bar">
+      <div class="days" role="tablist" aria-label="Festival days">
+        <button type="button" role="tab" id="tab-fri" aria-controls="day-fri" aria-selected="true"><span>Friday</span><b>Apr 16</b></button>
+        <button type="button" role="tab" id="tab-sat" aria-controls="day-sat" aria-selected="false" tabindex="-1"><span>Saturday</span><b>Apr 17</b></button>
+      </div>
+      <div class="filters" role="group" aria-label="Filter by track">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="talk" aria-pressed="false"><i class="dot talk"></i>Talks</button>
+        <button type="button" data-filter="workshop" aria-pressed="false"><i class="dot workshop"></i>Workshops</button>
+        <button type="button" data-filter="performance" aria-pressed="false"><i class="dot performance"></i>Performances</button>
+        <button type="button" data-filter="social" aria-pressed="false"><i class="dot social"></i>Social</button>
+      </div>
+    </div>
+
+    <div class="day" id="day-fri" role="tabpanel" aria-labelledby="tab-fri" data-date="2027-04-16" data-name="Friday">
+      <h3 class="day-h">Friday, April 16</h3>
+      <ol class="slots">
+        <li class="slot" id="s-fri-0900" data-track="social" data-start="09:00" data-end="10:00">
+          <p class="slot-time"><time datetime="2027-04-16T09:00-07:00">9:00<small>am</small></time><span class="to">to 10:00</span></p>
+          <div class="slot-body"><h4 tabindex="-1">Doors, coffee and badge pickup</h4><p class="slot-desc">Collect your badge and a fresh print straight off the drum.</p></div>
+          <p class="slot-meta"><span class="tag"><i class="dot social"></i>Social</span><span class="room">Lobby</span></p>
+        </li>
+        <li class="slot" id="s-fri-1000" data-track="talk" data-start="10:00" data-end="10:45">
+          <p class="slot-time"><time datetime="2027-04-16T10:00-07:00">10:00<small>am</small></time><span class="to">to 10:45</span></p>
+          <div class="slot-body"><h4 tabindex="-1">Opening keynote: Rules, Noise and Grace</h4><p class="slot-who"><a href="#sp-okafor">Amara Okafor</a></p></div>
+          <p class="slot-meta"><span class="tag"><i class="dot talk"></i>Keynote</span><span class="room">Main Stage</span></p>
+        </li>
+        <li class="slot" id="s-fri-1100" data-track="talk" data-start="11:00" data-end="11:45">
+          <p class="slot-time"><time datetime="2027-04-16T11:00-07:00">11:00<small>am</small></time><span class="to">to 11:45</span></p>
+          <div class="slot-body"><h4 tabindex="-1">Shaders for People Who Draw</h4><p class="slot-who"><a href="#sp-valdes">Teo Valdés</a></p></div>
+          <p class="slot-meta"><span class="tag"><i class="dot talk"></i>Talk</span><span class="room">Main Stage</span></p>
+        </li>
+        <li class="slot" id="s-fri-1200" data-track="social" data-start="12:00" data-end="13:30">
+          <p class="slot-time"><time datetime="2027-04-16T12:00-07:00">12:00<small>pm</small></time><span class="to">to 1:30</span></p>
+          <div class="slot-body"><h4 tabindex="-1">Lunch and the print market</h4><p class="slot-desc">Forty stalls of riso zines, plotter prints and small-run books.</p></div>
+          <p class="slot-meta"><span class="tag"><i class="dot social"></i>Social</span><span class="room">Courtyard</span></p>
+        </li>
+        <li class="slot" id="s-fri-1330a" data-track="workshop" data-start="13:30" data-end="15:00">
+          <p class="slot-time"><time datetime="2027-04-16T13:30-07:00">1:30<small>pm</small></time><span class="to">to 3:00</span></p>
+          <div class="slot-body"><h4 tabindex="-1">Misregistration on Purpose: a riso workshop</h4><p class="slot-who"><a href="#sp-bruckner">Lena Brückner</a></p><p class="slot-desc">24 seats. Studio Pass holders have a reserved place.</p></div>
+          <p class="slot-meta"><span class="tag"><i class="dot workshop"></i>Workshop</span><span class="room">Print Room</span></p>
+        </li>
+        <li class="slot" id="s-fri-1330b" data-track="talk" data-start="13:30" data-end="14:15">
+          <p class="slot-time"><time datetime="2027-04-16T13:30-07:00">1:30<small>pm</small></time><span class="to">to 2:15</span></p>
+          <div class="slot-body"><h4 tabindex="-1">Charts That Feel Handmade</h4><p class="slot-who"><a href="#sp-raman">Priya Raman</a></p></div>
+          <p class="slot-meta"><span class="tag"><i class="dot talk"></i>Talk</span><span class="room">Main Stage</span></p>
+        </li>
+        <li class="slot" id="s-fri-1515" data-track="talk" data-start="15:15" data-end="16:15">
+          <p class="slot-time"><time datetime="2027-04-16T15:15-07:00">3:15<small>pm</small></time><span class="to">to 4:15</span></p>
+          <div class="slot-body"><h4 tabindex="-1">Lightning talks: eight artists, five minutes each</h4><p class="slot-desc">Picked from the open call. Fast, strange and short.</p></div>
+          <p class="slot-meta"><span class="tag"><i class="dot talk"></i>Talk</span><span class="room">Main Stage</span></p>
+        </li>
+        <li class="slot" id="s-fri-1630" data-track="workshop" data-start="16:30" data-end="18:00">
+          <p class="slot-time"><time datetime="2027-04-16T16:30-07:00">4:30<small>pm</small></time><span class="to">to 6:00</span></p>
+          <div class="slot-body"><h4 tabindex="-1">Open plotter jam</h4><p class="slot-desc">Bring an SVG, leave with a drawing. Pens and paper provided.</p></div>
+          <p class="slot-meta"><span class="tag"><i class="dot workshop"></i>Workshop</span><span class="room">Print Room</span></p>
+        </li>
+        <li class="slot" id="s-fri-1930" data-track="performance" data-start="19:30" data-end="21:00">
+          <p class="slot-time"><time datetime="2027-04-16T19:30-07:00">7:30<small>pm</small></time><span class="to">to 9:00</span></p>
+          <div class="slot-body"><h4 tabindex="-1">Patching the Room: a live modular set</h4><p class="slot-who"><a href="#sp-fairweather">Jonah Fairweather</a></p></div>
+          <p class="slot-meta"><span class="tag"><i class="dot performance"></i>Performance</span><span class="room">Boiler Room</span></p>
+        </li>
+      </ol>
+      <p class="empty" hidden>Nothing from this track on Friday. <button type="button" class="link-btn" data-filter-reset>Show every track</button></p>
+    </div>
+
+    <div class="day" id="day-sat" role="tabpanel" aria-labelledby="tab-sat" data-date="2027-04-17" data-name="Saturday">
+      <h3 class="day-h">Saturday, April 17</h3>
+      <ol class="slots">
+        <li class="slot" id="s-sat-0930" data-track="social" data-start="09:30" data-end="10:00">
+          <p class="slot-time"><time datetime="2027-04-17T09:30-07:00">9:30<small>am</small></time><span class="to">to 10:00</span></p>
+          <div class="slot-body"><h4 tabindex="-1">Doors and coffee</h4><p class="slot-desc">Saturday Day Passes are at the front desk.</p></div>
+          <p class="slot-meta"><span class="tag"><i class="dot social"></i>Social</span><span class="room">Lobby</span></p>
+        </li>
+        <li class="slot" id="s-sat-1000" data-track="talk" data-start="10:00" data-end="10:45">
+          <p class="slot-time"><time datetime="2027-04-17T10:00-07:00">10:00<small>am</small></time><span class="to">to 10:45</span></p>
+          <div class="slot-body"><h4 tabindex="-1">Variable Fonts as Instruments</h4><p class="slot-who"><a href="#sp-morishita">Hana Morishita</a></p></div>
+          <p class="slot-meta"><span class="tag"><i class="dot talk"></i>Talk</span><span class="room">Main Stage</span></p>
+        </li>
+        <li class="slot" id="s-sat-1100a" data-track="talk" data-start="11:00" data-end="12:00">
+          <p class="slot-time"><time datetime="2027-04-17T11:00-07:00">11:00<small>am</small></time><span class="to">to 12:00</span></p>
+          <div class="slot-body"><h4 tabindex="-1">Panel: Making a living from generative work</h4><p class="slot-who"><a href="#sp-okafor">Amara Okafor</a>, <a href="#sp-raman">Priya Raman</a> and <a href="#sp-bruckner">Lena Brückner</a></p></div>
+          <p class="slot-meta"><span class="tag"><i class="dot talk"></i>Panel</span><span class="room">Main Stage</span></p>
+        </li>
+        <li class="slot" id="s-sat-1100b" data-track="workshop" data-start="11:00" data-end="12:30">
+          <p class="slot-time"><time datetime="2027-04-17T11:00-07:00">11:00<small>am</small></time><span class="to">to 12:30</span></p>
+          <div class="slot-body"><h4 tabindex="-1">Creative code from zero</h4><p class="slot-who"><a href="#sp-valdes">Teo Valdés</a></p><p class="slot-desc">Bring a laptop. 30 seats, no experience needed.</p></div>
+          <p class="slot-meta"><span class="tag"><i class="dot workshop"></i>Workshop</span><span class="room">Studio B</span></p>
+        </li>
+        <li class="slot" id="s-sat-1230" data-track="social" data-start="12:30" data-end="14:00">
+          <p class="slot-time"><time datetime="2027-04-17T12:30-07:00">12:30<small>pm</small></time><span class="to">to 2:00</span></p>
+          <div class="slot-body"><h4 tabindex="-1">Lunch and zine swap</h4><p class="slot-desc">Bring ten copies of anything you’ve made and trade them.</p></div>
+          <p class="slot-meta"><span class="tag"><i class="dot social"></i>Social</span><span class="room">Courtyard</span></p>
+        </li>
+        <li class="slot" id="s-sat-1400" data-track="workshop" data-start="14:00" data-end="15:30">
+          <p class="slot-time"><time datetime="2027-04-17T14:00-07:00">2:00<small>pm</small></time><span class="to">to 3:30</span></p>
+          <div class="slot-body"><h4 tabindex="-1">Type That Listens: letters driven by sound</h4><p class="slot-who"><a href="#sp-morishita">Hana Morishita</a> and <a href="#sp-fairweather">Jonah Fairweather</a></p><p class="slot-desc">20 seats. Headphones provided.</p></div>
+          <p class="slot-meta"><span class="tag"><i class="dot workshop"></i>Workshop</span><span class="room">Studio B</span></p>
+        </li>
+        <li class="slot" id="s-sat-1545" data-track="social" data-start="15:45" data-end="16:30">
+          <p class="slot-time"><time datetime="2027-04-17T15:45-07:00">3:45<small>pm</small></time><span class="to">to 4:30</span></p>
+          <div class="slot-body"><h4 tabindex="-1">Exhibition walk-through with the artists</h4><p class="slot-desc">Forty works, plotted, printed and projected.</p></div>
+          <p class="slot-meta"><span class="tag"><i class="dot social"></i>Social</span><span class="room">Gallery</span></p>
+        </li>
+        <li class="slot" id="s-sat-1700" data-track="talk" data-start="17:00" data-end="18:00">
+          <p class="slot-time"><time datetime="2027-04-17T17:00-07:00">5:00<small>pm</small></time><span class="to">to 6:00</span></p>
+          <div class="slot-body"><h4 tabindex="-1">Show and tell, and the Overprint print awards</h4><p class="slot-desc">Ten people, ten pieces made over the weekend.</p></div>
+          <p class="slot-meta"><span class="tag"><i class="dot talk"></i>Talk</span><span class="room">Main Stage</span></p>
+        </li>
+        <li class="slot" id="s-sat-1900" data-track="performance" data-start="19:00" data-end="23:00">
+          <p class="slot-time"><time datetime="2027-04-17T19:00-07:00">7:00<small>pm</small></time><span class="to">to 11:00</span></p>
+          <div class="slot-body"><h4 tabindex="-1">Closing party and the last print run</h4><p class="slot-desc">DJs from Low Hum Records and one final run on the big drum.</p></div>
+          <p class="slot-meta"><span class="tag"><i class="dot performance"></i>Performance</span><span class="room">Courtyard</span></p>
+        </li>
+      </ol>
+      <p class="empty" hidden>Nothing from this track on Saturday. <button type="button" class="link-btn" data-filter-reset>Show every track</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- Speakers: portraits are drawn from the data-* attributes; initials show if scripts are off. -->
+<section class="band speakers" id="speakers" aria-labelledby="spk-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="spk-title">Speakers and artists</h2>
+      <p>Six headliners, plus eight lightning talks from the open call.</p>
+    </div>
+    <div class="spk-grid">
+      <article class="spk" id="sp-okafor">
+        <div class="portrait" data-bg="yellow" data-dots="blue" data-face="pink" data-cloth="blue" data-hair="curly"><span>AO</span></div>
+        <div class="spk-body">
+          <h3>Amara Okafor</h3>
+          <p class="spk-role">Generative artist, Studio Lumenfield</p>
+          <p class="spk-bio">Makes wall-sized pen-plotter drawings from simple rules and carefully tuned noise. Opens the festival with ten years of work.</p>
+          <div class="spk-talk"><p><b>Opening keynote</b>Friday, 10:00 am</p><a class="link-btn" href="#s-fri-1000" data-goto="s-fri-1000">In the schedule</a></div>
+        </div>
+      </article>
+      <article class="spk" id="sp-valdes">
+        <div class="portrait" data-bg="blue" data-dots="yellow" data-face="orange" data-cloth="teal" data-hair="short" data-glasses="1"><span>TV</span></div>
+        <div class="spk-body">
+          <h3>Teo Valdés</h3>
+          <p class="spk-role">Creative technologist, Tinkerframe Labs</p>
+          <p class="spk-bio">Builds drawing tools on top of shader code so illustrators can sketch with light. Also teaches Saturday’s beginner workshop.</p>
+          <div class="spk-talk"><p><b>Shaders for People Who Draw</b>Friday, 11:00 am</p><a class="link-btn" href="#s-fri-1100" data-goto="s-fri-1100">In the schedule</a></div>
+        </div>
+      </article>
+      <article class="spk" id="sp-morishita">
+        <div class="portrait" data-bg="pink" data-dots="blue" data-face="orange" data-cloth="yellow" data-hair="bob"><span>HM</span></div>
+        <div class="spk-body">
+          <h3>Hana Morishita</h3>
+          <p class="spk-role">Type designer, Kerning Collective</p>
+          <p class="spk-bio">Draws variable typefaces that stretch and swell with sound, motion and data. Co-leads Saturday’s type and sound workshop.</p>
+          <div class="spk-talk"><p><b>Variable Fonts as Instruments</b>Saturday, 10:00 am</p><a class="link-btn" href="#s-sat-1000" data-goto="s-sat-1000">In the schedule</a></div>
+        </div>
+      </article>
+      <article class="spk" id="sp-raman">
+        <div class="portrait" data-bg="yellow" data-dots="pink" data-face="orange" data-cloth="green" data-hair="long" data-glasses="1"><span>PR</span></div>
+        <div class="spk-body">
+          <h3>Priya Raman</h3>
+          <p class="spk-role">Data illustrator, The Ledger Desk</p>
+          <p class="spk-bio">Draws charts by hand first and by code second, for newsrooms and annual reports. Also on Saturday’s panel.</p>
+          <div class="spk-talk"><p><b>Charts That Feel Handmade</b>Friday, 1:30 pm</p><a class="link-btn" href="#s-fri-1330b" data-goto="s-fri-1330b">In the schedule</a></div>
+        </div>
+      </article>
+      <article class="spk" id="sp-bruckner">
+        <div class="portrait" data-bg="blue" data-dots="pink" data-face="pink" data-cloth="orange" data-hair="bun"><span>LB</span></div>
+        <div class="spk-body">
+          <h3>Lena Brückner</h3>
+          <p class="spk-role">Printmaker, Two-Drum Press</p>
+          <p class="spk-bio">Runs a riso studio and this year’s print room. Thinks misregistration is a feature, not a fault.</p>
+          <div class="spk-talk"><p><b>Misregistration on Purpose</b>Friday, 1:30 pm</p><a class="link-btn" href="#s-fri-1330a" data-goto="s-fri-1330a">In the schedule</a></div>
+        </div>
+      </article>
+      <article class="spk" id="sp-fairweather">
+        <div class="portrait" data-bg="green" data-dots="pink" data-face="pink" data-cloth="blue" data-hair="beanie"><span>JF</span></div>
+        <div class="spk-body">
+          <h3>Jonah Fairweather</h3>
+          <p class="spk-role">Sound artist, Low Hum Records</p>
+          <p class="spk-bio">Plays modular synths routed through the building itself. Closes Friday night in the Boiler Room.</p>
+          <div class="spk-talk"><p><b>Patching the Room</b>Friday, 7:30 pm</p><a class="link-btn" href="#s-fri-1930" data-goto="s-fri-1930">In the schedule</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Venue. The map is an illustrated placeholder drawn by js/main.js:
+     to use a real map, replace the contents of #map with your embed (an <iframe> or a map library container). -->
+<section class="band venue" id="venue" aria-labelledby="venue-title">
+  <div class="wrap venue-grid">
+    <div class="sec-head">
+      <h2 id="venue-title">Venue</h2>
+      <p>A former newspaper printworks on the east bank, now four studios, a gallery and a courtyard.</p>
+    </div>
+    <figure class="map">
+      <div class="map-fig" id="map" role="img" aria-label="Illustrative map. The Press Hall is on Foundry Lane between 3rd and 6th Avenue, two blocks east of the river. The streetcar stops at Morrow and 3rd, a two-minute walk away, and the Eastbank garage is on Water Avenue."></div>
+      <figcaption>Illustrative map, not to scale.</figcaption>
+    </figure>
+    <div class="venue-info">
+      <h3>The Press Hall</h3>
+      <address>1120 Foundry Lane<br>Portland, OR 97214</address>
+      <dl class="how">
+        <div><dt>Doors</dt><dd>9:00 am Friday, 9:30 am Saturday</dd></div>
+        <div><dt>Streetcar</dt><dd>Eastside line to Morrow &amp; 3rd, then a two-minute walk</dd></div>
+        <div><dt>Bike</dt><dd>Covered racks for 120 bikes in the courtyard</dd></div>
+        <div><dt>Car</dt><dd>Eastbank garage on Water Ave, $14 a day. Street parking is limited.</dd></div>
+        <div id="access"><dt>Access</dt><dd>Step-free throughout, lifts to every floor, all-gender restrooms and a quiet room on level 2. Live captions on the Main Stage.</dd></div>
+      </dl>
+      <a class="btn btn-ink" href="https://www.openstreetmap.org/search?query=1120%20Foundry%20Lane%20Portland%20OR" rel="noopener">Get directions</a>
+    </div>
+  </div>
+</section>
+
+<!-- Passes. data-cap and data-claimed are the single source for every capacity figure on the page. -->
+<section class="band passes" id="passes" aria-labelledby="pass-title">
+  <div class="wrap">
+    <div class="sec-head pass-head">
+      <div>
+        <h2 id="pass-title">Passes</h2>
+        <p>Every pass includes the exhibition, the print market and all the coffee you can drink. Prices in USD.</p>
+      </div>
+      <div class="total-cap">
+        <p><b id="total-left">116</b> passes left of <span id="total-cap">740</span></p>
+        <div class="meter" aria-hidden="true"><i id="total-bar" style="width:84%"></i></div>
+      </div>
+    </div>
+    <div class="tiers">
+      <div class="tier-cell">
+        <article class="tier" data-tier="day" data-cap="200" data-claimed="152" data-price="89">
+          <h3>Day Pass</h3>
+          <p class="price"><b>$89</b><span>one day</span></p>
+          <ul class="perks"><li>Every talk on the day you pick</li><li>Exhibition and print market</li><li>Lunch and coffee</li></ul>
+          <div class="stub">
+            <div class="meter" aria-hidden="true"><i style="width:76%"></i></div>
+            <p class="avail">48 of 200 left</p>
+            <button type="button" class="btn btn-ink" data-pick="day">Choose Day Pass</button>
+          </div>
+        </article>
+        <span class="stamp" aria-hidden="true">Sold out</span>
+      </div>
+      <div class="tier-cell">
+        <article class="tier" data-tier="festival" data-cap="400" data-claimed="371" data-price="149">
+          <h3>Festival Pass</h3>
+          <p class="price"><b>$149</b><span>both days</span></p>
+          <ul class="perks"><li>Every talk and performance</li><li>Saturday’s closing party</li><li>Lunch and coffee both days</li></ul>
+          <div class="stub">
+            <div class="meter" aria-hidden="true"><i style="width:93%"></i></div>
+            <p class="avail low">Almost gone: only 29 left</p>
+            <button type="button" class="btn btn-ink" data-pick="festival">Choose Festival Pass</button>
+          </div>
+        </article>
+        <span class="badge">Most popular</span>
+        <span class="stamp" aria-hidden="true">Sold out</span>
+      </div>
+      <div class="tier-cell">
+        <article class="tier is-sold" data-tier="studio" data-cap="60" data-claimed="60" data-price="249">
+          <h3>Studio Pass</h3>
+          <p class="price"><b>$249</b><span>both days</span></p>
+          <ul class="perks"><li>Everything in the Festival Pass</li><li>Reserved seats in two workshops</li><li>A signed print pack from the print room</li></ul>
+          <div class="stub">
+            <div class="meter" aria-hidden="true"><i style="width:100%"></i></div>
+            <p class="avail out">Sold out. Join the waitlist.</p>
+            <button type="button" class="btn btn-ink" data-pick="studio">Join the waitlist</button>
+          </div>
+        </article>
+        <span class="stamp" aria-hidden="true">Sold out</span>
+      </div>
+      <div class="tier-cell">
+        <article class="tier" data-tier="student" data-cap="80" data-claimed="41" data-price="0">
+          <h3>Student Pass</h3>
+          <p class="price"><b>Free</b><span>both days</span></p>
+          <ul class="perks"><li>Every talk and performance</li><li>Workshop seats when free</li><li>Bring a valid student ID</li></ul>
+          <div class="stub">
+            <div class="meter" aria-hidden="true"><i style="width:51%"></i></div>
+            <p class="avail">39 of 80 left</p>
+            <button type="button" class="btn btn-ink" data-pick="student">Choose Student Pass</button>
+          </div>
+        </article>
+        <span class="stamp" aria-hidden="true">Sold out</span>
+      </div>
+    </div>
+    <p class="fine">Passes are transferable until April 9. Full refunds until March 16.</p>
+  </div>
+</section>
+
+<!-- RSVP. sendRSVP() in js/main.js is where a real endpoint plugs in. -->
+<section class="band rsvp" id="rsvp" aria-labelledby="rsvp-title">
+  <div class="wrap rsvp-grid">
+    <div class="sec-head">
+      <h2 id="rsvp-title">RSVP</h2>
+      <p>Reserve now and we hold your place for 48 hours while you pay. Student passes are free.</p>
+    </div>
+
+    <div class="form-card" id="form-card">
+      <form id="rsvp-form" autocomplete="on">
+        <div class="field">
+          <label for="f-name">Full name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+          <p class="err" id="e-name"></p>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="h-email e-email">
+          <p class="hint" id="h-email">Your ticket and payment link go here.</p>
+          <p class="err" id="e-email"></p>
+        </div>
+        <fieldset class="field" id="fs-tier" aria-describedby="e-tier">
+          <legend>Pass</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="tier" value="day" id="t-day"><span class="opt-name">Day Pass</span><span class="opt-price">$89</span><span class="opt-avail" data-avail="day">48 left</span></label>
+            <label class="opt"><input type="radio" name="tier" value="festival" id="t-festival" checked><span class="opt-name">Festival Pass</span><span class="opt-price">$149</span><span class="opt-avail low" data-avail="festival">Only 29 left</span></label>
+            <label class="opt"><input type="radio" name="tier" value="studio" id="t-studio"><span class="opt-name">Studio Pass</span><span class="opt-price">$249</span><span class="opt-avail out" data-avail="studio">Waitlist only</span></label>
+            <label class="opt"><input type="radio" name="tier" value="student" id="t-student"><span class="opt-name">Student Pass</span><span class="opt-price">Free</span><span class="opt-avail" data-avail="student">39 left</span></label>
+          </div>
+          <p class="err" id="e-tier"></p>
+        </fieldset>
+        <fieldset class="field" id="fs-day" aria-describedby="e-day" hidden>
+          <legend>Which day?</legend>
+          <div class="seg">
+            <label><input type="radio" name="day" value="fri" id="d-fri"><span>Friday, Apr 16</span></label>
+            <label><input type="radio" name="day" value="sat" id="d-sat"><span>Saturday, Apr 17</span></label>
+          </div>
+          <p class="err" id="e-day"></p>
+        </fieldset>
+        <div class="field">
+          <label for="f-qty">Tickets</label>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="One ticket fewer">−</button>
+            <input id="f-qty" name="qty" type="number" min="1" max="4" value="1" inputmode="numeric" aria-describedby="h-qty e-qty">
+            <button type="button" data-step="1" aria-label="One ticket more">+</button>
+          </div>
+          <p class="hint" id="h-qty">Up to 4 per RSVP.</p>
+          <p class="err" id="e-qty"></p>
+        </div>
+        <fieldset class="field">
+          <legend>Workshops you’d like a seat in <span class="opt-tag">optional</span></legend>
+          <div class="checks">
+            <label class="check"><input type="checkbox" name="ws" value="riso" id="w-riso"><span>Misregistration on Purpose, Friday 1:30 pm</span></label>
+            <label class="check"><input type="checkbox" name="ws" value="code" id="w-code"><span>Creative code from zero, Saturday 11:00 am</span></label>
+            <label class="check"><input type="checkbox" name="ws" value="type" id="w-type"><span>Type That Listens, Saturday 2:00 pm</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="f-needs">Access or dietary needs <span class="opt-tag">optional</span></label>
+          <textarea id="f-needs" name="needs" rows="3"></textarea>
+        </div>
+        <div class="field">
+          <label class="check"><input type="checkbox" id="f-coc" name="coc" required aria-describedby="e-coc"><span>I agree to the code of conduct</span></label>
+          <details class="coc" id="conduct">
+            <summary>Read the code of conduct</summary>
+            <p>Overprint is for everyone. We don’t tolerate harassment, discrimination or unwanted photography in any form. If something feels wrong, find anyone in a pink lanyard or text the safety line on (503) 555-0199. We’ll listen, act quickly and keep it confidential.</p>
+          </details>
+          <p class="err" id="e-coc"></p>
+        </div>
+        <div class="submit-row">
+          <p class="sum-inline" id="sum-inline">Festival Pass × 1: $149, pay later</p>
+          <button class="btn btn-ink btn-lg" type="submit" id="submit"><span id="submit-label">Reserve my spot</span></button>
+        </div>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="done" id="done" hidden></div>
+    </div>
+
+    <aside class="summary" id="summary" aria-labelledby="sum-title">
+      <h3 id="sum-title">Your reservation</h3>
+      <dl>
+        <div><dt>Pass</dt><dd id="sum-pass">Festival Pass</dd></div>
+        <div><dt>Days</dt><dd id="sum-days">Friday and Saturday</dd></div>
+        <div><dt>Tickets</dt><dd id="sum-qty">1</dd></div>
+        <div class="sum-total"><dt>Total</dt><dd id="sum-total">$149</dd></div>
+      </dl>
+      <p class="sum-avail" id="sum-avail">Almost gone: only 29 left</p>
+      <p class="sum-note">Pay by the link in your confirmation within 48 hours. Passes are transferable until April 9.</p>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="brand brand-foot"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="20" r="11"/><circle cx="25" cy="20" r="11"/></svg><span>Overprint ’27</span></p>
+      <p>April 16–17, 2027<br>The Press Hall, 1120 Foundry Lane<br>Portland, OR 97214</p>
+    </div>
+    <div>
+      <h2 class="foot-h">Contact</h2>
+      <p><a href="mailto:hello@overprint.example">hello@overprint.example</a><br><a href="tel:+15035550127">(503) 555-0127</a></p>
+      <p>Press and sponsorship<br><a href="mailto:partners@overprint.example">partners@overprint.example</a></p>
+    </div>
+    <div>
+      <h2 class="foot-h">On this page</h2>
+      <ul class="foot-links">
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#speakers">Speakers</a></li>
+        <li><a href="#venue">Venue</a></li>
+        <li><a href="#access">Accessibility</a></li>
+        <li><a href="#passes">Passes</a></li>
+        <li><a href="#conduct">Code of conduct</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <p>Overprint ’27 is a sample event. Names, venue and passes are placeholders, and RSVPs are saved only in this browser.</p>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
